@@ -3,80 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exploring Children's Drawings — Visual Learning Lab</title>
+<title>Drawing explorers — Visual Learning Lab</title>
 <meta name="description" content="Interactive explorers for a large dataset of children's drawings: CLIP embedding maps, stroke-by-stroke part-labeled playback, and drawings paired with descriptions. Visual Learning Lab, UC San Diego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://www.vislearnlab.org/style.css?v=202612010900">
 <style>
-  :root{
-    --teal:#4b9eb5;          /* soft ocean heading color, from the lab site */
-    --teal-link:#2f7d97;     /* darker for link contrast */
-    --ink:#3f4a52;           /* body text */
-    --muted:#828e97;
-    --line:#e7ecef;
-    --band:#f2f8fa;          /* soft hero band */
-    --page:#ffffff;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{
-    background:var(--page); color:var(--ink);
-    font:16px/1.65 "Nunito Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-weight:400; -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--teal-link); text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1000px; margin:0 auto; padding:0 30px}
-
-  /* hero with a faint field of one recognizable drawing per category behind the text */
-  .hero{position:relative; background:var(--band); border-bottom:1px solid var(--line); overflow:hidden}
-  .hero-bg{position:absolute; inset:0; display:grid; gap:6px; padding:14px;
-    grid-template-columns:repeat(12,1fr); align-content:start;
-    opacity:.12; pointer-events:none;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);
-            mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);}
-  .hero-bg img{width:100%; aspect-ratio:1; object-fit:contain; filter:grayscale(1)}
-  .hero-inner{position:relative; max-width:1000px; margin:0 auto; padding:52px 30px 46px}
-  h1{font-size:34px; line-height:1.2; margin:0 0 18px; color:var(--teal);
-     font-weight:600; letter-spacing:.1px}
-  .lede{font-size:17.5px; color:var(--ink); max-width:720px; margin:0 0 12px; font-weight:400}
-  .note{color:var(--muted); font-size:15px; max-width:720px; margin:0}
-
-  section{padding:40px 0}
-  h2{font-size:23px; color:var(--teal); font-weight:600; margin:0 0 18px}
-
-  /* explorer list */
-  .cards{display:grid; gap:16px; grid-template-columns:1fr}
-  .card{display:block; padding:20px 22px; text-decoration:none; color:inherit;
-        border:1px solid var(--line); border-radius:8px; transition:border-color .12s, background .12s}
-  .card:hover{border-color:var(--teal); background:#f7fbfc; text-decoration:none}
-  .card h3{margin:0 0 5px; font-size:19px; color:var(--teal-link); font-weight:700}
-  .card p{margin:0; color:var(--ink); font-size:15px; max-width:800px}
-
-  /* citation */
-  .cite{border-left:3px solid var(--teal); background:var(--band); padding:16px 20px; border-radius:0 6px 6px 0}
-  .cite p{margin:0; font-size:15px; line-height:1.6}
-
-  ul.pubs{list-style:none; padding:0; margin:0}
-  ul.pubs li{padding:14px 0; border-top:1px solid var(--line); font-size:15px; line-height:1.55}
-  ul.pubs li:first-child{border-top:0}
-  ul.pubs .t{color:#3a4650; font-weight:600}
-  ul.pubs .v{color:var(--muted); font-style:italic}
-
-  footer{border-top:1px solid var(--line); margin-top:20px; background:var(--band)}
-  .foot-inner{max-width:1000px; margin:0 auto; padding:22px 30px; color:var(--muted); font-size:14px;
-    display:flex; gap:20px; flex-wrap:wrap; align-items:center}
-  .foot-inner .spacer{flex:1}
-  @media(max-width:620px){ h1{font-size:27px} }
+  /* only what the main site's style.css doesn't cover */
+  .hub-hero { position: relative; overflow: hidden; }
+  .hub-bg { position: absolute; inset: 0; display: grid; gap: 6px; padding: 10px; grid-template-columns: repeat(12, 1fr); align-content: start;
+    opacity: .09; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 100%); }
+  .hub-bg img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: grayscale(1); }
+  .hub-hero .wrap { position: relative; padding-top: 36px; }
+  .hub-hero .prose p { margin: 0 0 10px; }
+  .hub .cards { display: grid; gap: 14px; margin: 0 0 8px; }
+  .hub .card { display: block; padding: 16px 20px; color: inherit; border: 1px solid var(--line); border-radius: 6px; background: #fff; transition: border-color .12s; }
+  .hub .card:hover { border-color: var(--teal); text-decoration: none; color: inherit; }
+  .hub .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--teal); }
+  .hub .card h3 span { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .hub .card p { margin: 0; }
+  .hub ul.refs { list-style: none; padding: 0; margin: 0; }
+  .hub ul.refs li { margin: 0 0 12px; }
+  .hub ul.refs .v { font-style: italic; }
+  .hub.content { padding-top: 8px; }
 </style>
 </head>
 <body>
+<script src="https://www.vislearnlab.org/site-header.js" data-current="explorers"></script>
 
-  <script src="https://www.vislearnlab.org/site-header.js" data-current="explorers"></script>
-
-  <div class="hero">
-    <div class="hero-bg" aria-hidden="true">
+<div class="hub-hero">
+  <div class="hub-bg" aria-hidden="true">
         <img src="drawings/TV_sketch_age10_cdm_run_v61565467053614.png" alt="">
         <img src="drawings/airplane_sketch_age2_cdm_run_v31530473790141.png" alt="">
         <img src="drawings/apple_sketch_age5_cdm_run_v61567980133192.png" alt="">
@@ -125,110 +83,91 @@
         <img src="drawings/tree_sketch_age10_cdm_run_v31532465108158.png" alt="">
         <img src="drawings/watch_sketch_age5_cdm_run_v51557428941367.png" alt="">
         <img src="drawings/whale_sketch_age6_cdm_run_v51560468264630.png" alt="">
+  </div>
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="page-title">Drawing explorers</h1>
     </div>
-    <div class="hero-inner">
-      <h1>Exploring children's drawings</h1>
-      <p class="lede">
-        Interactive tools for exploring a large dataset of children's drawings
-        produced by children ages 2 to 10. Examine how drawings of the same concept
-        change with age, watch them unfold stroke by stroke, and see how well a
-        model recognizes them.
-      </p>
-      <p class="note">
-        Data were collected through interactive drawing games at the San Jose
-        Children's Discovery Museum and at Birch Aquarium in San Diego.
-      </p>
+    <div class="prose wide">
+      <p>Interactive tools for exploring a large dataset of children's drawings produced by children ages 2 to 10. Examine how drawings of the same concept change with age, watch them unfold stroke by stroke, and see how well a model recognizes them.</p>
+      <p>Data were collected through interactive drawing games at the San Jose Children's Discovery Museum and at Birch Aquarium in San Diego.</p>
     </div>
   </div>
+</div>
 
-  <div class="wrap">
-
-    <section>
-      <h2>Explorers</h2>
-      <div class="cards">
+<main class="wrap content hub">
+  <div class="prose wide">
+    <h2 class="h2">Explorers</h2>
+    <div class="cards">
         <a class="card" href="explorer.html">
-          <h3>Explore the full dataset</h3>
+          <h3>Full dataset</h3>
           <p>37,770 drawings from 48 categories laid out in CLIP embedding
              space and colored by model recognizability. Filter by category, age,
              and recognizability, and recompute the layout on any selection.</p>
         </a>
         <a class="card" href="strokes.html">
-          <h3>Stroke by stroke</h3>
+          <h3>Strokes and parts</h3>
           <p>2,088 drawings from 16 categories rendered one stroke at a time, with
              each stroke colored by its semantic part (body, ear, wheel) and
              inter-annotator agreement. Compare two categories side by side.</p>
         </a>
         <a class="card" href="bing.html">
-          <h3>The same children over time <span style="color:var(--muted);font-weight:400;font-size:15px">(longitudinal)</span></h3>
+          <h3>Longitudinal</h3>
           <p>2,141 drawings of 12 object categories from 72 children in a longitudinal
              drawing dataset, revisited across ~15 months (ages 3–6). Watch one child's
              tree, house, or person change session by session, or see a category develop
              across the whole sample — strokes colored by labeled part.</p>
         </a>
         <a class="card" href="https://vislearnlab.github.io/sea-animals-draw-explorer/">
-          <h3>Drawings with descriptions <span style="color:var(--muted);font-weight:400;font-size:15px">(ongoing work)</span></h3>
+          <h3>Sea animals: drawings and descriptions <span>(ongoing work)</span></h3>
           <p>602 drawings and 538 descriptions of six sea animals, shown side by
              side, linking how a concept is drawn to how it is described.</p>
         </a>
         <a class="card" href="https://vislearnlab.github.io/across-site-draw-explorer/">
-          <h3>Across four countries <span style="color:var(--muted);font-weight:400;font-size:15px">(ongoing work)</span></h3>
+          <h3>Across sites <span>(ongoing work)</span></h3>
           <p>4,387 drawings of 12 object categories by children ages 4–9 at four
              international sites — San Jose, Beijing, New Delhi, and Kisumu — laid out in
              CLIP embedding space. Compare category structure, recognizability, and
              cross-site divergence across sites and ages.</p>
         </a>
       </div>
-    </section>
 
-    <section>
-      <h2>How to cite the dataset</h2>
-      <div class="cite">
-        <p>Long, B., Fan, J. E., Huey, H., Chai, Z., &amp; Frank, M. C. (2024).
+    <h2 class="h2">How to cite the dataset</h2>
+    <p>Long, B., Fan, J. E., Huey, H., Chai, Z., &amp; Frank, M. C. (2024).
            Parallel developmental changes in children's production and recognition
            of line drawings of visual concepts. <i>Nature Communications</i>.
            <a href="https://www.nature.com/articles/s41467-023-44529-9">Paper</a>,
            <a href="https://osf.io/qymjr/">data (OSF)</a>,
            <a href="https://github.com/cogtoolslab/drawing_production_and_recognition">code</a>.</p>
-      </div>
-    </section>
 
-    <section>
-      <h2>Related publications</h2>
-      <ul class="pubs">
+    <h2 class="h2">Related publications</h2>
+    <ul class="refs">
         <li>
-          <span class="t">Developmental changes in drawing production under different memory demands in a U.S. and Chinese sample.</span>
+          <b>Developmental changes in drawing production under different memory demands in a U.S. and Chinese sample.</b>
           Long, Wang, Christie, Frank, &amp; Fan (2023). <span class="v">Developmental Psychology.</span>
           <a href="https://psyarxiv.com/fpebs">preprint</a>.
         </li>
         <li>
-          <span class="t">Developmental changes in the precision of visual concept knowledge.</span>
+          <b>Developmental changes in the precision of visual concept knowledge.</b>
           Long, Ma, Tan, Silverman, Frank, &amp; Yeatman (2025). <span class="v">Preprint.</span>
           <a href="https://doi.org/10.31234/osf.io/nbj62_v1">preprint</a>.
         </li>
         <li>
-          <span class="t">How games can make behavioural science better.</span>
+          <b>How games can make behavioural science better.</b>
           Long, Simson, Buxó-Lugo, Watson, &amp; Mehr (2023). <span class="v">Nature.</span>
           <a href="https://www.nature.com/articles/d41586-023-00065-6">paper</a>.
         </li>
         <li>
-          <span class="t">Animacy and object size are reflected in perceptual similarity computations by the preschool years.</span>
+          <b>Animacy and object size are reflected in perceptual similarity computations by the preschool years.</b>
           Long, Moher, Carey, &amp; Konkle (2019). <span class="v">Visual Cognition.</span>
           <a href="https://osf.io/d5uzg/">data</a>.
         </li>
       </ul>
-    </section>
-
   </div>
+</main>
 
-  <footer>
-    <div class="foot-inner">
-      <a href="https://www.vislearnlab.org">Visual Learning Lab</a>
-      <a href="https://www.vislearnlab.org/publications">All publications</a>
-      <a href="https://github.com/vislearnlab/drawing-explorer">Source on GitHub</a>
-      <span class="spacer"></span>
-      <span>UC San Diego &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
-    </div>
-  </footer>
-
+<footer class="site-footer">
+  <div class="wrap"><span>Visual Learning Lab · Department of Psychology, UC San Diego</span><span class="foot-links"><a href="https://github.com/vislearnlab/drawing-explorer">Source on GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span></div>
+</footer>
 </body>
 </html>
