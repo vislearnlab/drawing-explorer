@@ -29,16 +29,6 @@
   a:hover{text-decoration:underline}
   .wrap{max-width:1000px; margin:0 auto; padding:0 30px}
 
-  /* header: nav left, whale logo right (like the lab) */
-  header.site{border-bottom:1px solid var(--line)}
-  .site-inner{max-width:1000px; margin:0 auto; padding:16px 30px; display:flex; align-items:center; gap:18px}
-  nav{display:flex; gap:26px; flex-wrap:wrap}
-  nav a{color:#59666e; font-size:15px; font-weight:400}
-  nav a:hover{color:var(--teal-link); text-decoration:none}
-  nav a.here{color:var(--teal-link); font-weight:600}
-  .site-inner .logo{margin-left:auto}
-  .site-inner .logo img{height:92px; width:auto; display:block}
-
   /* hero with a faint field of one recognizable drawing per category behind the text */
   .hero{position:relative; background:var(--band); border-bottom:1px solid var(--line); overflow:hidden}
   .hero-bg{position:absolute; inset:0; display:grid; gap:6px; padding:14px;
@@ -78,26 +68,12 @@
   .foot-inner{max-width:1000px; margin:0 auto; padding:22px 30px; color:var(--muted); font-size:14px;
     display:flex; gap:20px; flex-wrap:wrap; align-items:center}
   .foot-inner .spacer{flex:1}
-  @media(max-width:620px){ h1{font-size:27px} .site-inner{flex-wrap:wrap} nav{order:2; width:100%} }
+  @media(max-width:620px){ h1{font-size:27px} }
 </style>
 </head>
 <body>
 
-  <header class="site">
-    <div class="site-inner">
-      <nav>
-        <a href="https://www.vislearnlab.org">Home</a>
-        <a href="https://www.vislearnlab.org/people">People</a>
-        <a href="https://www.vislearnlab.org/research">Research</a>
-        <a href="https://www.vislearnlab.org/publications">Publications</a>
-        <a href="https://www.vislearnlab.org/participate">Participate</a>
-        <a class="here" href="index.html">Explorers</a>
-      </nav>
-      <a class="logo" href="https://www.vislearnlab.org" title="Visual Learning Lab">
-        <img src="assets/vll_whale_logo.png" alt="UCSD Visual Learning Lab">
-      </a>
-    </div>
-  </header>
+  <script src="https://www.vislearnlab.org/site-header.js" data-current="explorers"></script>
 
   <div class="hero">
     <div class="hero-bg" aria-hidden="true">
